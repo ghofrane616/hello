@@ -1,0 +1,160 @@
+🧠 Medical Disease Prediction System
+Breast Cancer & Diabetes Prediction — Machine Learning + Deep Learning
+
+Ce projet est un système complet d’aide à la décision médicale basé sur :
+
+k-Nearest Neighbors (k-NN) — modèles classiques de Machine Learning
+
+Réseaux de neurones (Deep Learning) — modèles simples et avancés (Keras + TensorFlow)
+
+Une API FastAPI
+
+Un frontend HTML/JS simple pour faire les prédictions via formulaire
+
+📌 Objectif du projet
+
+Ce projet permet de prédire deux maladies :
+
+🔸 Cancer du sein
+
+Basé sur le dataset officiel Breast Cancer Wisconsin (Scikit-Learn).
+
+🔸 Diabète
+
+Basé sur le dataset diabetes.csv (Pima Indians Diabetes Database).
+
+→ Le but : créer un système complet (datasets → ML/DL → API → interface web).
+
+🏗️ Architecture du projet
+projet_deep_learning/
+│
+├── api/
+│   └── main.py                  → API FastAPI (routes ML)
+│
+├── ml/
+│   ├── train_cancer_models.py   → ML (cancer) k-NN
+│   ├── train_diabetes_models.py → ML (diabète) k-NN
+│   ├── train_cancer_dl.py       → Deep Learning (cancer)
+│   └── train_diabetes_dl.py     → Deep Learning (diabète)
+│
+├── models/                      → modèles .joblib / .h5 générés
+│
+├── data/
+│   └── diabetes.csv             → dataset diabète
+│
+└── frontend/
+    ├── index.html               → page d’accueil
+    ├── cancer.html              → formulaire cancer
+    └── diabetes.html            → formulaire diabète
+
+⚙️ Installation & Environnement
+1️⃣ Créer un environnement virtuel
+python -m venv env
+
+2️⃣ Activer l'environnement
+
+Windows CMD :
+
+env\Scripts\activate
+
+
+Windows PowerShell :
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+env\Scripts\activate
+
+3️⃣ Installer les dépendances
+pip install -r requirements.txt
+
+🤖 Entraîner les modèles ML & DL
+Cancer — Machine Learning
+python ml/train_cancer_models.py
+
+Diabète — Machine Learning
+python ml/train_diabetes_models.py
+
+Cancer — Deep Learning
+python ml/train_cancer_dl.py
+
+Diabète — Deep Learning
+python ml/train_diabetes_dl.py
+
+
+➡️ Les modèles seront sauvegardés automatiquement dans le dossier /models
+
+🚀 Lancer l’API
+
+Depuis la racine :
+
+uvicorn api.main:app --reload
+
+
+L’API sera disponible sur :
+👉 http://127.0.0.1:8000
+
+La documentation FastAPI :
+👉 http://127.0.0.1:8000/docs
+
+🖥️ Lancer l’interface web
+
+Ouvre simplement index.html dans ton navigateur :
+
+frontend/index.html
+
+
+Tu peux choisir :
+
+Prédiction Cancer
+
+Prédiction Diabète
+
+📊 Caractéristiques des modèles
+🔹 Modèle ML (k-NN)
+
+Normalisation des données
+
+GridSearchCV pour optimiser :
+
+nombre de voisins
+
+métriques (euclidean / manhattan)
+
+poids (uniform / distance)
+
+🔹 Modèles Deep Learning
+
+Deux versions par maladie :
+
+Version	Structure	Usage
+Simple	Dense → Dense(sigmoid)	Baseline
+Avancé	Dense + BatchNorm + Dropout	Performance meilleure, généralisation
+🧬 Features utilisées
+🔸 Cancer (5 features)
+
+mean_radius
+
+mean_texture
+
+mean_perimeter
+
+mean_area
+
+mean_smoothness
+
+🔸 Diabète (8 features)
+
+Pregnancies
+
+Glucose
+
+BloodPressure
+
+SkinThickness
+
+Insulin
+
+BMI
+
+DiabetesPedigreeFunction
+
+Age
