@@ -1,0 +1,7 @@
+{
+  "reportMissingImports": "none",
+  "pythonVersion": "3.11",
+  "venvPath": ".",
+  "venv": "env"
+}
+

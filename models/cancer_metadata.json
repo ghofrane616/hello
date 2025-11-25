@@ -1,0 +1,27 @@
+{
+    "disease": "breast_cancer",
+    "class_labels": [
+        "malignant",
+        "benign"
+    ],
+    "feature_api_names": [
+        "mean_radius",
+        "mean_texture",
+        "mean_perimeter",
+        "mean_area",
+        "mean_smoothness"
+    ],
+    "original_feature_names": [
+        "mean radius",
+        "mean texture",
+        "mean perimeter",
+        "mean area",
+        "mean smoothness"
+    ],
+    "test_accuracy": 0.8947368421052632,
+    "best_params": {
+        "knn__metric": "euclidean",
+        "knn__n_neighbors": 7,
+        "knn__weights": "distance"
+    }
+}

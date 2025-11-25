@@ -1,0 +1,33 @@
+{
+    "disease": "diabetes",
+    "class_labels": [
+        "non_diabetic",
+        "diabetic"
+    ],
+    "feature_api_names": [
+        "pregnancies",
+        "glucose",
+        "blood_pressure",
+        "skin_thickness",
+        "insulin",
+        "bmi",
+        "diabetes_pedigree_function",
+        "age"
+    ],
+    "original_feature_names": [
+        "Pregnancies",
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+    ],
+    "test_accuracy": 0.7402597402597403,
+    "best_params": {
+        "knn__metric": "manhattan",
+        "knn__n_neighbors": 11,
+        "knn__weights": "uniform"
+    }
+}

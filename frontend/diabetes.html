@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prédiction – Diabète</title>
+  <style>
+    body { font-family: Arial; max-width:800px; margin:20px auto; }
+    .field { margin-bottom:12px; }
+    label { font-weight:bold; display:block; }
+    input { width:100%; padding:6px; }
+    button { padding:10px 20px; margin-top:15px; }
+    .hint { font-size:0.8em; color:#666; }
+  </style>
+</head>
+<body>
+
+  <h1>Prédiction du diabète</h1>
+  <a href="/frontend/index.html">⬅ Retour au menu</a>
+
+  <form id="diabetes-form">
+
+    <div class="field">
+      <label>Nombre de grossesses (Pregnancies)</label>
+      <input type="number" id="pregnancies" step="1" min="0" max="17" required>
+      <div class="hint">Min : 0 — Max : 17</div>
+    </div>
+
+    <div class="field">
+      <label>Glucose</label>
+      <input type="number" id="glucose" step="0.01" min="0" max="200" required>
+      <div class="hint">Min : 0 — Max : 200</div>
+    </div>
+
+    <div class="field">
+      <label>Pression artérielle</label>
+      <input type="number" id="blood_pressure" step="0.01" min="0" max="130" required>
+      <div class="hint">Min : 0 — Max : 130</div>
+    </div>
+
+    <div class="field">
+      <label>Pli cutané</label>
+      <input type="number" id="skin_thickness" step="0.01" min="0" max="100" required>
+      <div class="hint">Min : 0 — Max : 100</div>
+    </div>
+
+    <div class="field">
+      <label>Insuline</label>
+      <input type="number" id="insulin" step="0.01" min="0" max="900" required>
+      <div class="hint">Min : 0 — Max : 900</div>
+    </div>
+
+    <div class="field">
+      <label>BMI</label>
+      <input type="number" id="bmi" step="0.01" min="0" max="70" required>
+      <div class="hint">Min : 0 — Max : 70</div>
+    </div>
+
+    <div class="field">
+      <label>Diabetes Pedigree Function</label>
+      <input type="number" id="diabetes_pedigree_function" step="0.0001" min="0" max="2.5" required>
+      <div class="hint">Min : 0 — Max : 2.5</div>
+    </div>
+
+    <div class="field">
+      <label>Âge</label>
+      <input type="number" id="age" step="1" min="18" max="90" required>
+      <div class="hint">Min : 18 — Max : 90 ans</div>
+    </div>
+
+    <button type="submit">Prédire</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+
+    document.getElementById("diabetes-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        pregnancies: parseFloat(pregnancies.value),
+        glucose: parseFloat(glucose.value),
+        blood_pressure: parseFloat(blood_pressure.value),
+        skin_thickness: parseFloat(skin_thickness.value),
+        insulin: parseFloat(insulin.value),
+        bmi: parseFloat(bmi.value),
+        diabetes_pedigree_function: parseFloat(diabetes_pedigree_function.value),
+        age: parseFloat(age.value)
+      };
+
+      const response = await fetch(API_BASE + "/predict/diabetes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+
+      document.getElementById("result").innerHTML = `
+        <h2>Résultat</h2>
+        <p>Classe prédite : <b>${data.predicted_class_label}</b></p>
+        <p>Probabilité non diabétique : ${(data.probability_non_diabetic * 100).toFixed(2)}%</p>
+        <p>Probabilité diabétique : ${(data.probability_diabetic * 100).toFixed(2)}%</p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
